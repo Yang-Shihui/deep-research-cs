@@ -53,21 +53,17 @@ Scoping (RQ + blueprint) → Scouting (multi-source search)
 
 ## Installation
 
-### WorkBuddy / Claude-style skill install
+### Install
 
-Clone or copy the repository into your user-level skills directory:
+Clone or copy the repository into your agent's skills directory:
 
 ```bash
-# Linux / macOS
-git clone https://github.com/Yang-Shihui/deep-research-cs.git ~/.workbuddy/skills/deep-research-cs
-
-# Windows (Git Bash)
-git clone https://github.com/Yang-Shihui/deep-research-cs.git "$USERPROFILE/.workbuddy/skills/deep-research-cs"
+git clone https://github.com/Yang-Shihui/deep-research-cs.git deep-research-cs
 ```
 
-Or copy the `deep-research-cs/` folder into your skills directory (user-level or project-level) and restart the assistant. The skill is then triggered naturally by CS/AI research requests.
+Then place the `deep-research-cs/` folder into your agent's skills directory (user-level or project-level) and restart the assistant. The skill is then triggered naturally by CS/AI research requests.
 
-> If you are in the WorkBuddy ecosystem, the sibling skills `deep-research` (general) and `deep-research-hkust` (methodology) are recommended companions.
+> The sibling skills `deep-research` (general) and `deep-research-hkust` (methodology) are recommended companions.
 
 ---
 

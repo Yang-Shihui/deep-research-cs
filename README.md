@@ -53,21 +53,17 @@ Scoping(RQ + 调研蓝图)→ Scouting(多源系统检索)
 
 ## 安装
 
-### WorkBuddy / Claude 系 skill 安装
+### 安装
 
-将仓库克隆或复制到用户级 skills 目录:
+将本仓库克隆或复制到你的 agent 的 skills 目录:
 
 ```bash
-# Linux / macOS
-git clone https://github.com/Yang-Shihui/deep-research-cs.git ~/.workbuddy/skills/deep-research-cs
-
-# Windows(Git Bash)
-git clone https://github.com/Yang-Shihui/deep-research-cs.git "$USERPROFILE/.workbuddy/skills/deep-research-cs"
+git clone https://github.com/Yang-Shihui/deep-research-cs.git deep-research-cs
 ```
 
-或者把 `deep-research-cs/` 文件夹复制到你的 skills 目录(用户级或项目级),重启助手即可。之后 CS/AI 方向的调研请求会自动触发本 skill。
+然后把 `deep-research-cs/` 文件夹放入你的 agent 的 skills 目录(用户级或项目级),重启助手即可。之后 CS/AI 方向的调研请求会自动触发本 skill。
 
-> 在 WorkBuddy 生态中,建议搭配兄弟 skill:`deep-research`(通用版)与 `deep-research-hkust`(方法论)。
+> 建议搭配兄弟 skill:`deep-research`(通用版)与 `deep-research-hkust`(方法论)。
 
 ---
 
