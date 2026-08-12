@@ -1,29 +1,29 @@
 # Deep Research CS — CS/AI 领域论文深度调研 Agent 团队
 
-> A dedicated deep-research skill for Computer Science / AI literature, delivered as an 8-agent pipeline that produces survey-grade research reports with comparison tables and SOTA tables.
+**中文 | [English](README.en.md)**
 
 [![License: CC BY-NC-SA 4.0](https://img.shields.io/badge/License-CC%20BY--NC--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
-`deep-research-cs` 是面向计算机科学(CS)与人工智能(AI)领域的专属深度调研 skill。它以 8 个 agent 的流水线,把模糊主题转化为 survey 论文水准的文献调研报告——从研究问题冻结、多源系统检索、逐条引用验证,到方法流派/任务家族的 MECE 归纳、对比表与 SOTA 表,再到主编与对抗审查。
+`deep-research-cs` 是面向计算机科学(CS)与人工智能(AI)领域的**专属深度调研 skill**。它以 8 个 agent 的流水线,把模糊主题转化为 survey 论文水准的文献调研报告——从研究问题冻结、多源系统检索、逐条引用验证,到方法流派/任务家族的 MECE 归纳、对比表与 SOTA 表,再到主编与对抗审查。
 
-This is the CS-specialized sibling of general-purpose deep research tools: it inherits the evidence-first methodology of `deep-research-hkust` and the multi-agent execution structure of `deep-research`, while specializing **every** search, evidence, and output standard for computer science.
+它是通用 deep research 工具的 **CS 专属版**:继承了 `deep-research-hkust` 的证据优先方法论与 `deep-research` 的多 agent 执行结构,同时把**每一项**检索、证据与输出标准都针对计算机科学专门化。
 
 ---
 
-## Why CS-specific?
+## 为什么要做 CS 专属版?
 
-| Dimension | General deep research | This skill (CS) |
+| 维度 | 通用 deep research | 本 skill(CS) |
 |---|---|---|
-| Primary sources | Any scholarly index | **arXiv-first**, cross-verified with DBLP / Semantic Scholar / OpenAlex, ACM DL / IEEE as supplement |
-| Recency | Slow-moving fields | **Last 6–12 months can decide the conclusion** (arXiv moves fast) |
-| Evidence | Generic hierarchies | **Benchmark scores, ablations, reproducibility, model versions, eval conditions, data contamination** |
-| Comparison | Generic tables | **Method×task, method×benchmark comparison tables; SOTA tables are standard** |
-| Failure traps | Generic | SOTA claims without budget/scale alignment, benchmark overfitting, test-set contamination, preprint version drift, unreproducible results |
-| Quality gates | 6 | **7 — adds a Reproducibility gate (CS-specific)** |
+| 数据源 | 任意学术索引 | **arXiv 优先**,DBLP / Semantic Scholar / OpenAlex 交叉验证,ACM DL / IEEE 补充 |
+| 时效性 | 慢变领域 | **近 6-12 个月可能决定结论**(arXiv 更新快) |
+| 证据 | 通用层级 | **benchmark 分数、消融、可复现性、模型版本、评估条件、数据集污染** |
+| 对比 | 通用表格 | **方法×任务、方法×benchmark 对比表;SOTA 表是标配** |
+| 陷阱识别 | 通用 | SOTA 声明未对齐预算/规模、benchmark 过拟合、测试集污染、预印本版本漂移、不可复现结果 |
+| 质量门 | 6 道 | **7 道 —— 新增 Reproducibility 门(CS 专属)** |
 
 ---
 
-## Quick Start
+## 快速开始
 
 ```text
 调研 LLM agent 的研究现状
@@ -31,87 +31,87 @@ Survey the current state of retrieval-augmented generation for code
 帮我梳理 KV cache 压缩方法,并对比 SOTA
 ```
 
-Execution path:
+执行路径:
 
 ```
-Scoping (RQ + blueprint) → Scouting (multi-source search)
-→ Verification (citation checks) → Synthesis (MECE + comparison tables + SOTA)
-→ Review (editor + devil's advocate) → Composition (survey report)
+Scoping(RQ + 调研蓝图)→ Scouting(多源系统检索)
+→ Verification(引用验证)→ Synthesis(MECE + 对比表 + SOTA 表)
+→ Review(主编 + 对抗审查)→ Composition(综述报告)
 ```
 
-### Modes
+### 模式
 
-| Mode | Output | Use when |
+| 模式 | 输出 | 适用场景 |
 |---|---|---|
-| `full` (default) | Complete survey report | Topic is clear, need the full landscape |
-| `lit-review` | Annotated bibliography + synthesis | Only the literature, no full report |
-| `sota-scan` | SOTA tracking + comparison table | Tracking a task/benchmark leaderboard |
-| `quick` | Direction brief (~30 min) | Need a fast judgment call |
-| `fact-check` | Verification report | Verifying a paper or claim |
+| `full`(默认) | 完整综述报告 | 主题明确,需要完整版图 |
+| `lit-review` | 注释文献表 + 综合 | 只要文献,不要完整报告 |
+| `sota-scan` | SOTA 追踪 + 对比表 | 追踪某任务/benchmark 榜单 |
+| `quick` | 方向判断 brief(约 30 分钟) | 需要快速判断 |
+| `fact-check` | 验证报告 | 核验某篇论文或声明 |
 
 ---
 
-## Installation
+## 安装
 
-### WorkBuddy / Claude-style skill install
+### WorkBuddy / Claude 系 skill 安装
 
-Clone or copy the repository into your user-level skills directory:
+将仓库克隆或复制到用户级 skills 目录:
 
 ```bash
 # Linux / macOS
 git clone https://github.com/Yang-Shihui/deep-research-cs.git ~/.workbuddy/skills/deep-research-cs
 
-# Windows (Git Bash)
+# Windows(Git Bash)
 git clone https://github.com/Yang-Shihui/deep-research-cs.git "$USERPROFILE/.workbuddy/skills/deep-research-cs"
 ```
 
-Or copy the `deep-research-cs/` folder into your skills directory (user-level or project-level) and restart the assistant. The skill is then triggered naturally by CS/AI research requests.
+或者把 `deep-research-cs/` 文件夹复制到你的 skills 目录(用户级或项目级),重启助手即可。之后 CS/AI 方向的调研请求会自动触发本 skill。
 
-> If you are in the WorkBuddy ecosystem, the sibling skills `deep-research` (general) and `deep-research-hkust` (methodology) are recommended companions.
+> 在 WorkBuddy 生态中,建议搭配兄弟 skill:`deep-research`(通用版)与 `deep-research-hkust`(方法论)。
 
 ---
 
-## Architecture
+## 架构
 
-### Agent team (8 agents)
+### Agent 团队(8 个 agent)
 
-| # | Agent | Role | Phase |
+| # | Agent | 角色 | 阶段 |
 |---|---|---|---|
-| 1 | `research_question_agent` | Turns vague topics into precise, answerable RQs (CS-flavored FINER scoring) | 1 |
-| 2 | `research_architect_agent` | Blueprint: subfield positioning, search plan, taxonomy axes, corpus targets | 1 |
-| 3 | `literature_scout_agent` | Systematic multi-source search (arXiv/DBLP/S2/OpenAlex/ACM/IEEE), search log | 2 |
-| 4 | `source_verification_agent` | Citation verification: arXiv ID / DOI / DBLP triangulation, preprint normalization | 2, 5 |
-| 5 | `evidence_synthesis_agent` | MECE taxonomy, in-sentence weaving, comparison & SOTA tables, gap analysis | 3 |
-| 6 | `report_compiler_agent` | Writes the survey report | 4, 6 |
-| 7 | `editor_in_chief_agent` | CS venue editorial review: novelty, coverage, evidence, reproducibility | 5 |
-| 8 | `devils_advocate_agent` | Adversarial review: cherry-picking, confirmation bias, SOTA claim inflation, benchmark fairness | 1, 3, 5 |
+| 1 | `research_question_agent` | 把模糊主题转成精确、可回答的 RQ(CS 版 FINER 评分) | 1 |
+| 2 | `research_architect_agent` | 调研蓝图:子领域定位、搜索计划、taxonomy 轴、语料目标 | 1 |
+| 3 | `literature_scout_agent` | 多源系统检索(arXiv/DBLP/S2/OpenAlex/ACM/IEEE),检索日志 | 2 |
+| 4 | `source_verification_agent` | 引用验证:arXiv ID / DOI / DBLP 三角验证,预印本归一化 | 2, 5 |
+| 5 | `evidence_synthesis_agent` | MECE taxonomy、句内对比、对比表与 SOTA 表、gap 分析 | 3 |
+| 6 | `report_compiler_agent` | 撰写综述报告 | 4, 6 |
+| 7 | `editor_in_chief_agent` | CS 顶会/期刊主编审查:新颖性、覆盖度、证据、可复现性 | 5 |
+| 8 | `devils_advocate_agent` | 对抗审查:cherry-picking、确认偏误、SOTA 声明失真、benchmark 公平性 | 1, 3, 5 |
 
-### Pipeline (6 phases)
+### 流水线(6 阶段)
 
 ```
-Phase 1  SCOPING      RQ Brief + Blueprint  -- Devil's Advocate CHECKPOINT 1 -- user confirm
-Phase 2  SCOUTING     Search log + verified corpus (5 perspectives, 2 rounds each)
-Phase 3  SYNTHESIS    MECE taxonomy + comparison tables + SOTA tables + gap analysis
+Phase 1  SCOPING      RQ Brief + 调研蓝图  -- Devil's Advocate CHECKPOINT 1 -- 用户确认
+Phase 2  SCOUTING     检索日志 + 已验证语料(5 个视角 × 2 轮)
+Phase 3  SYNTHESIS    MECE taxonomy + 对比表 + SOTA 表 + gap 分析
                       -- Devil's Advocate CHECKPOINT 2
-Phase 4  COMPOSITION  Survey draft
-Phase 5  REVIEW       Editor + Devil's Advocate CHECKPOINT 3 + 30% citation re-check
-Phase 6  REVISION     Final report (max 2 revision loops)
+Phase 4  COMPOSITION  综述草稿
+Phase 5  REVIEW       主编 + Devil's Advocate CHECKPOINT 3 + 30% 引用抽检
+Phase 6  REVISION     最终报告(最多 2 轮修订)
 ```
 
-### Seven internal quality gates
+### 七道内部质量门
 
-Angle · Coverage · Citation · Taxonomy · Calibration · Weaving · **Reproducibility** (CS-specific)
+Angle · Coverage · Citation · Taxonomy · Calibration · Weaving · **Reproducibility**(CS 专属)
 
-A gate failure routes to a **targeted** fix (supplementary search, section rewrite), never a restart. See `references/quality-gates.md`.
+质量门失败触发**定向**修复(补搜 / 重写章节),绝不推倒重来。详见 `references/quality-gates.md`。
 
 ---
 
-## Repository layout
+## 仓库结构
 
 ```
 deep-research-cs/
-├── SKILL.md                  # Entry point: triggers, modes, orchestration
-├── agents/                   # 8 agent definitions
+├── SKILL.md                  # 入口:触发词、模式、编排
+├── agents/                   # 8 个 agent 定义
 │   ├── research_question_agent.md
 │   ├── research_architect_agent.md
 │   ├── literature_scout_agent.md
@@ -120,53 +120,49 @@ deep-research-cs/
 │   ├── report_compiler_agent.md
 │   ├── editor_in_chief_agent.md
 │   └── devils_advocate_agent.md
-├── references/               # CS-specialized methodology
-│   ├── cs-search-strategy.md     # Sources, rate limits, keyword patterns, subfield adaptation
-│   ├── cs-evidence-standards.md  # Benchmarks, ablations, contamination, reproducibility
-│   ├── synthesis-framework.md    # MECE taxonomy, weaving, comparison & SOTA table design
-│   ├── quality-gates.md          # The 7 gates
-│   ├── citation-protocol.md      # arXiv/DOI/DBLP triangulation, five-grade verdict
-│   ├── hedge-calibration.md      # Claim-strength ladder (CS wording)
-│   └── output-structure.md       # Survey report skeleton & formatting discipline
+├── references/               # CS 专属方法论
+│   ├── cs-search-strategy.md     # 数据源、限速、关键词模式、子领域适配
+│   ├── cs-evidence-standards.md  # benchmark、消融、污染、可复现性
+│   ├── synthesis-framework.md    # MECE taxonomy、句内对比、对比表与 SOTA 表设计
+│   ├── quality-gates.md          # 七道质量门
+│   ├── citation-protocol.md      # arXiv/DOI/DBLP 三角验证、五级判定
+│   ├── hedge-calibration.md      # 语气阶梯(CS 措辞)
+│   └── output-structure.md       # 综述骨架与格式纪律
 ├── templates/                # research-brief / literature-matrix / sota-table
-└── examples/                 # End-to-end LLM-agent survey example
+└── examples/                 # 端到端 LLM agent 综述示例
 ```
 
 ---
 
-## Design lineage & credits
+## 设计血统与致谢
 
-This skill is a CS-specialized adaptation built on two prior works:
+本 skill 是在两个既有工作之上做的 CS 专门化改编:
 
-- **Methodology** (evidence-first narration, five search perspectives, MECE taxonomy, six quality gates, hedge ladder, grey-zone citation rule): inspired by `deep-research-hkust` (CC BY-NC-SA 4.0).
-- **Execution structure** (multi-agent pipeline, phase boundaries, adversarial checkpoints, mode system): inspired by `deep-research` (Academic Research Skills, ARS).
+- **方法论**(证据优先叙述、五视角侦察、MECE taxonomy、六道质量门、语气阶梯、灰区即弃引用规则):启发自 `deep-research-hkust`(CC BY-NC-SA 4.0)。
+- **执行结构**(多 agent 流水线、阶段边界、对抗检查点、模式系统):启发自 `deep-research`(Academic Research Skills, ARS)。
 
-The CS-specific content — arXiv API protocol with rate-limit discipline, DBLP/S2/OpenAlex triangulation, benchmark & contamination evidence standards, the SOTA-table format, the seventh Reproducibility gate, and the subfield adaptation table — is original to this project.
+**CS 专属内容为本项目原创**:arXiv API 协议与限速纪律、DBLP/S2/OpenAlex 三角验证、benchmark 与污染证据标准、SOTA 表格式、第七道 Reproducibility 门、子领域适配表。
 
-**Licensing note:** because the methodology is derived from a CC BY-NC-SA 4.0 work, this project is released under **CC BY-NC-SA 4.0** (share alike). Non-commercial use, attribution required.
-
----
-
-## Contributing
-
-Contributions are welcome:
-
-- **New subfield adaptations** (PL, theory, graphics, robotics…) — extend `references/cs-search-strategy.md`.
-- **New modes** — draft a mode spec and wire it into `SKILL.md`.
-- **Bug reports** — open an issue describing the failure and the phase it occurred in.
-
-Please keep the seven quality gates intact; they are the contract of this skill.
+**许可说明**:由于方法论派生自 CC BY-NC-SA 4.0 作品,本项目以 **CC BY-NC-SA 4.0**(相同方式共享)发布。允许非商业使用,必须署名。
 
 ---
 
-## License
+## 贡献
 
-[CC BY-NC-SA 4.0](LICENSE) — Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International.
+欢迎各种形式的贡献:
+
+- **新增子领域适配**(PL、理论、图形学、机器人…)— 扩展 `references/cs-search-strategy.md`。
+- **新模式** — 起草模式规格并接入 `SKILL.md`。
+- **Bug 报告** — 开 issue,说明失败现象与发生阶段。
+
+请保持七道质量门完整——它们是本 skill 的契约。
 
 ---
 
-## 中文简介
+## 许可证
 
-`deep-research-cs` 是计算机/AI 领域的专属深度调研 skill,8-agent 流水线产出 survey 级文献调研报告。与通用版 deep research 的区别:**arXiv 优先 + DBLP/S2/OpenAlex 三角验证**、**近 6-12 个月时效门**、**benchmark/消融/污染/可复现性证据标准**、**对比表 + SOTA 表输出**、以及第七道 **Reproducibility 质量门**。
+[CC BY-NC-SA 4.0](LICENSE) — Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International。
 
-安装:将本仓库复制到 `~/.workbuddy/skills/deep-research-cs/`(Windows 为 `%USERPROFILE%\.workbuddy\skills\`)后重启助手,输入"调研 XX 方向""Survey XX 方法"即可触发。许可证:CC BY-NC-SA 4.0。
+---
+
+**中文 | [English](README.en.md)**
