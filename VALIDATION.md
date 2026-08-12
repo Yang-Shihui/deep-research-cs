@@ -41,7 +41,7 @@
 | H2O | 驱逐(eviction) | Heavy-hitter 注意力分数驱逐不重要 token | 需注明压缩比/模型 | 二级来源(待 arxiv 查证) | ⚠️ |
 | StreamingLLM | 驱逐 | attention sink 实现流式推理 | 需注明窗口大小 | 二级来源(待 arxiv 查证) | ⚠️ |
 | KIVI | 量化 | 2-bit,K 按通道 / V 按 token,近无损 | 2-bit, LLaMA-2-7B | 二级来源(待 arxiv 查证) | ⚠️ |
-| KVQuant | 量化 | 2-bit 非均匀 + 校准,Hessian 驱动 | 2-bit, 需校准集 | 二级来源(待 arxiv 查证) | ⚠️ |
+| KVQuant | 量化 | 3-bit 非均匀 + 预 RoPE + 稀疏,需校准(Fisher) | 3-bit, LLaMA-7B | arXiv:2401.18079 ✅ | ✅ |
 | GEAR | 量化 | 分组量化 + 低秩 + 缓存,near-lossless | 需注明 bit/模型 | arXiv:2403.05527 ✅ | ✅ |
 | AnchorKV | 残差 | 20× 压缩、不丢 token,70B 保留 99% 全缓存分 | 20×, 70B | arXiv:2608.02901 ✅ | ✅ |
 | RippleKV | 跨层分配 | 按 KL 敏感度分配预算,LongBench 同预算最高均分 | 匹配预算, LongBench | arXiv:2608.08684 ✅ | ✅ |
@@ -59,4 +59,4 @@
 
 ---
 
-*验证时间:2026-08-12 · 主题:LLM KV cache compression · 执行:WorkBuddy agent*
+*验证时间:2026-08-12 · 主题:LLM KV cache compression · 执行:agent*
